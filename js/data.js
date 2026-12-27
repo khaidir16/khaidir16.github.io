@@ -7,11 +7,12 @@ window.PORTFOLIO = {
     first: "MUH. KHAIDIR",
     last: "NUR",
     role: ["DATA SCIENTIST &", "WEB DEVELOPER"],
-    bio: "Saya membangun model machine learning yang dapat dijelaskan dan aplikasi web yang memakainya. Sebagai mahasiswa Informatika, saya meneliti peringatan dini, risiko bencana, dan data geospasial di Indonesia.",
+    bio: "Saya membangun model machine learning yang dapat dijelaskan dan aplikasi web yang memakainya. Sebagai mahasiswa Informatika, saya rutin menulis artikel jurnal informatika tentang peringatan dini, risiko bencana, dan data geospasial di Indonesia.",
     city: "Makassar, Indonesia",
     tagline: ["Mengubah data", "menjadi keputusan", "dan aplikasi."],
     email: "ammuparocca@gmail.com",
     github: "khaidir16",
+    instagram: "rixx_166",
     sinceYear: 2024,
     photo: "assets/foto.webp",
     quote: "Data baru berguna setelah orang bisa memakainya untuk memutuskan sesuatu."

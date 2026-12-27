@@ -32,6 +32,8 @@
   $$("[data-github]").forEach((a) => (a.href = gh));
   $("[data-email]").textContent = P.email;
   $("[data-github-label]").textContent = `github.com/${P.github}`;
+  $$("[data-instagram]").forEach((a) => (a.href = `https://www.instagram.com/${P.instagram}/`));
+  $("[data-instagram-label]").textContent = `@${P.instagram}`;
 
   // Photo: falls back to the monogram until assets/foto.webp exists.
   const photo = $("[data-photo]");
@@ -39,7 +41,7 @@
   photo.src = P.photo;
 
   // Marquee and footer loop
-  const words = ["MACHINE LEARNING", "EXPLAINABLE AI", "DATA GEOSPASIAL", "PERINGATAN DINI", "WEB DEVELOPMENT", "REPRODUKSIBILITAS"];
+  const words = ["JURNAL INFORMATIKA", "MACHINE LEARNING", "EXPLAINABLE AI", "DATA GEOSPASIAL", "PERINGATAN DINI", "WEB DEVELOPMENT", "REPRODUKSIBILITAS"];
   const strip = words.map((w) => `<span>${w}</span><b>✦</b>`).join("");
   $("[data-marquee]").innerHTML = strip + strip;
   const foot = `<span>MUH. KHAIDIR NUR</span><b>✦</b><span>DATA SCIENTIST</span><b>✦</b><span>WEB DEVELOPER</span><b>✦</b>`;

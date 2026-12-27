@@ -16,7 +16,7 @@ Semua teks, proyek, riset, keahlian, dan kontak ada di `js/data.js`.
 
 - `projects`: daftar proyek di bagian "Semua proyek". Entri dengan `private: true` tampil tanpa tautan.
 - `featured`: `id` proyek yang tampil sebagai kartu di bagian "Proyek unggulan".
-- `research`: daftar paper di bagian "Riset & paper".
+- `research`: daftar paper di bagian "Riset & jurnal".
 - `img`: screenshot di `assets/shots/` untuk kartu dan pratinjau hover.
 
 ## Menjalankan secara lokal
