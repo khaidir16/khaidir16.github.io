@@ -26,11 +26,24 @@
   $("[data-quote]").textContent = P.quote;
   $("[data-year]").textContent = new Date().getFullYear();
 
-  const mail = `mailto:${P.email}`;
+  // Gmail's web composer instead of mailto:, which on Windows without a mail app only opens the Microsoft Store.
+  const mail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(P.email)}&su=${encodeURIComponent("Halo Khaidir")}`;
   const gh = `https://github.com/${P.github}`;
   $$("[data-mailto]").forEach((a) => (a.href = mail));
   $$("[data-github]").forEach((a) => (a.href = gh));
   $("[data-email]").textContent = P.email;
+  $$("[data-copy-email]").forEach((btn) =>
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(P.email);
+        btn.textContent = "TERSALIN ✓";
+      } catch {
+        btn.textContent = "GAGAL";
+      }
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => (btn.textContent = "SALIN"), 1800);
+    })
+  );
   $("[data-github-label]").textContent = `github.com/${P.github}`;
   $$("[data-instagram]").forEach((a) => (a.href = `https://www.instagram.com/${P.instagram}/`));
   $("[data-instagram-label]").textContent = `@${P.instagram}`;

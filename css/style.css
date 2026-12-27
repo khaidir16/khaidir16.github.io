@@ -476,6 +476,9 @@ a.row:hover::before { opacity: 1; }
 .contact__list span { font: 500 11px/1 var(--mono); letter-spacing: 0.2em; color: var(--muted); }
 .contact__list a, .contact__list p { font-size: 17px; word-break: break-word; }
 .contact__list a:hover { color: #c9a8ff; }
+.contact__list .contact__mail { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 14px; }
+.copy { padding: 6px 12px; border: 1px solid var(--line); border-radius: 99px; background: none; color: var(--text); font: 500 10px/1 var(--mono); letter-spacing: 0.16em; cursor: pointer; transition: border-color 0.3s, background 0.3s; }
+.copy:hover { border-color: var(--accent); background: rgba(139, 61, 255, 0.15); }
 
 /* ---------- Footer ---------- */
 .footer { margin-top: clamp(90px, 12vw, 160px); border-top: 1px solid var(--line); overflow: hidden; }
