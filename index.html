@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Muh. Khaidir Nur | Portofolio</title>
+  <meta name="description" content="Portofolio Muh. Khaidir Nur, data scientist dan web developer, mahasiswa Informatika Universitas Muhammadiyah Makassar." />
+  <meta property="og:title" content="Muh. Khaidir Nur | Portofolio" />
+  <meta property="og:description" content="Data scientist dan web developer dari Makassar, Indonesia." />
+  <meta property="og:image" content="assets/shots/flood.webp" />
+  <meta name="theme-color" content="#09080d" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="is-loading">
+
+  <div class="loader" aria-hidden="true">
+    <div class="loader__grid"></div>
+    <div class="loader__top"><span>MKN — PORTOFOLIO</span><span>MAKASSAR</span></div>
+    <div class="loader__count"><span class="loader__num">0</span><span class="loader__pct">%</span></div>
+    <div class="loader__bar"><span></span></div>
+    <div class="loader__curtain loader__curtain--accent"></div>
+    <div class="loader__curtain loader__curtain--dark"></div>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><em>LIHAT</em></div></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="header">
+    <a class="logo magnetic" href="#top" aria-label="Kembali ke atas">MKN<span class="accent">.</span></a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="#work">Proyek</a>
+      <a href="#research">Riset</a>
+      <a href="#archive">Arsip</a>
+      <a href="#about">Tentang</a>
+      <a href="#contact">Kontak</a>
+    </nav>
+    <a class="header__cta magnetic" data-mailto href="#contact">HUBUNGI SAYA</a>
+    <button class="burger" aria-label="Buka menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero__glow"></div>
+      <div class="hero__inner">
+        <div class="hero__left">
+          <p class="hero__hello">Halo, saya</p>
+          <h1 class="hero__name"><span class="hero__word" data-first></span><span class="hero__word accent" data-last></span></h1>
+          <p class="hero__role" data-role></p>
+          <p class="hero__bio" data-bio></p>
+          <p class="hero__city">BERBASIS DI <span data-city></span></p>
+        </div>
+
+        <div class="hero__photo">
+          <div class="hero__frame">
+            <img data-photo alt="Foto Muh. Khaidir Nur" />
+            <div class="hero__mono" aria-hidden="true">MKN</div>
+          </div>
+        </div>
+
+        <div class="hero__right">
+          <span class="spark">✦</span>
+          <p class="hero__tagline" data-tagline></p>
+          <ul class="stats">
+            <li><strong data-count="years">0</strong><span>TAHUN<br />BERKARYA</span></li>
+            <li><strong data-count="projects">0</strong><span>PROYEK &amp;<br />RISET</span></li>
+            <li><strong data-count="skills">0</strong><span>BAHASA<br />&amp; TOOLS</span></li>
+          </ul>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#work"><span>SCROLL</span><i></i></a>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee__track" data-marquee></div></div>
+
+    <section class="work" id="work">
+      <div class="section-head">
+        <h2 class="title">PROYEK <span class="accent">UNGGULAN</span></h2>
+        <a class="link-more" href="#archive">LIHAT SEMUA <span data-total-projects></span> PROYEK <i class="arrow"></i></a>
+      </div>
+      <div class="cards" data-featured></div>
+    </section>
+
+    <section class="research" id="research">
+      <div class="section-head">
+        <h2 class="title">RISET <span class="accent">&amp; PAPER</span></h2>
+        <p class="section-note">Naskah dan paket reproduksi yang sedang saya kerjakan. Repositori berlabel PRIVAT belum dibuka untuk umum.</p>
+      </div>
+      <ol class="papers" data-research></ol>
+    </section>
+
+    <section class="archive" id="archive">
+      <div class="section-head">
+        <h2 class="title">SEMUA <span class="accent">PROYEK</span></h2>
+        <p class="archive__count"><strong data-archive-count></strong> PROYEK</p>
+      </div>
+      <ul class="rows" data-archive></ul>
+      <a class="link-more link-more--center" data-github href="#">LIHAT SEMUANYA DI GITHUB <i class="arrow"></i></a>
+      <div class="preview" aria-hidden="true"><img alt="" /><span></span></div>
+    </section>
+
+    <section class="about" id="about">
+      <h2 class="title">PENDIDIKAN <span class="accent">&amp; KEAHLIAN</span></h2>
+      <div class="about__grid">
+        <div>
+          <h4 class="label">PENDIDIKAN</h4>
+          <ul class="edu" data-education></ul>
+        </div>
+        <div>
+          <h4 class="label">KEAHLIAN</h4>
+          <ul class="skills" data-skills></ul>
+        </div>
+      </div>
+
+      <h2 class="title title--sm">ALUR <span class="accent">KERJA</span></h2>
+      <ol class="process" data-process></ol>
+
+      <div class="quote">
+        <span class="quote__mark">“</span>
+        <p class="quote__text" data-quote></p>
+        <p class="quote__sign">Khaidir</p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact__big">
+        <p>MARI BANGUN</p>
+        <p>SESUATU YANG</p>
+        <p class="accent">BERGUNA.</p>
+      </div>
+      <div class="contact__grid">
+        <div>
+          <h2 class="title">MARI <span class="accent">BEKERJA SAMA</span> ✦</h2>
+          <p class="contact__text">Saya terbuka untuk kolaborasi riset, proyek data, dan pengembangan web. Ceritakan masalahnya, dan kita cari jawabannya bersama.</p>
+          <a class="btn magnetic" data-mailto href="#">KIRIM EMAIL <i class="arrow"></i></a>
+        </div>
+        <ul class="contact__list">
+          <li><span>EMAIL</span><a data-mailto data-email href="#"></a></li>
+          <li><span>GITHUB</span><a data-github data-github-label href="#" target="_blank" rel="noopener"></a></li>
+          <li><span>LOKASI</span><p data-city></p></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__loop" aria-hidden="true"><div class="footer__track" data-footer-loop></div></div>
+    <div class="footer__bar">
+      <span>© <span data-year></span> MUH. KHAIDIR NUR</span>
+      <a href="#top">KEMBALI KE ATAS ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
