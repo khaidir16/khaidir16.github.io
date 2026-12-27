@@ -47,13 +47,17 @@
   <main id="top">
     <section class="hero">
       <div class="hero__glow"></div>
+      <p class="hero__big" aria-hidden="true"><span>PORTOFOLIO</span></p>
       <div class="hero__inner">
         <div class="hero__left">
           <p class="hero__hello">Halo, saya</p>
           <h1 class="hero__name"><span class="hero__word" data-first></span><span class="hero__word accent" data-last></span></h1>
           <p class="hero__role" data-role></p>
           <p class="hero__bio" data-bio></p>
-          <p class="hero__city">BERBASIS DI <span data-city></span></p>
+          <p class="hero__city">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" /></svg>
+            BERBASIS DI <span data-city></span>
+          </p>
         </div>
 
         <div class="hero__photo">
@@ -64,8 +68,10 @@
         </div>
 
         <div class="hero__right">
-          <span class="spark">✦</span>
-          <p class="hero__tagline" data-tagline></p>
+          <div class="hero__lead">
+            <span class="hero__badge" aria-hidden="true">✦</span>
+            <p class="hero__tagline" data-tagline></p>
+          </div>
           <ul class="stats">
             <li><strong data-count="years">0</strong><span>TAHUN<br />BERKARYA</span></li>
             <li><strong data-count="projects">0</strong><span>PROYEK &amp;<br />RISET</span></li>

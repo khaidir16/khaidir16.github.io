@@ -86,6 +86,7 @@
   const frame = $(".hero__frame");
   gsap.set(heroChars, { yPercent: 110 });
   gsap.set(frame, { clipPath: "inset(100% 0% 0% 0%)", scale: 1.08 });
+  gsap.set(".hero__big span", { yPercent: 40, autoAlpha: 0 });
   gsap.set([".hero__hello", ".hero__role", ".hero__bio", ".hero__city", ".hero__right", ".scroll-cue"], { autoAlpha: 0, y: 24 });
   // Only fade the header: a transform on it would trap the fixed mobile menu inside the header box.
   gsap.set(".header", { autoAlpha: 0 });
@@ -104,7 +105,8 @@
 
   function heroIntro() {
     const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-    tl.to(frame, { clipPath: "inset(0% 0% 0% 0%)", scale: 1, duration: 1.6 }, 0)
+    tl.to(".hero__big span", { yPercent: 0, autoAlpha: 1, duration: 1.6 }, 0)
+      .to(frame, { clipPath: "inset(0% 0% 0% 0%)", scale: 1, duration: 1.6 }, 0.15)
       .to(".hero__hello", { autoAlpha: 1, y: 0, duration: 1 }, 0.2)
       .to(heroChars, { yPercent: 0, duration: 1.2, stagger: 0.025 }, 0.25)
       .to([".hero__role", ".hero__bio", ".hero__city"], { autoAlpha: 1, y: 0, duration: 1, stagger: 0.1 }, 0.6)
@@ -158,6 +160,11 @@
       gx(rx * 80);
     });
   }
+  gsap.to(".hero__big", {
+    yPercent: 35,
+    ease: "none",
+    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
+  });
   gsap.to(".hero__inner", {
     yPercent: 14,
     autoAlpha: 0.2,

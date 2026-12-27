@@ -40,6 +40,17 @@
   photo.addEventListener("load", () => photo.closest(".hero__frame").classList.add("has-photo"));
   photo.src = P.photo;
 
+  // Scale the backdrop word so it spans the full content width at any viewport.
+  const big = $(".hero__big");
+  const fitBig = () => {
+    const word = big.firstElementChild;
+    big.style.fontSize = "100px";
+    big.style.fontSize = `${(100 * big.clientWidth) / word.offsetWidth}px`;
+  };
+  fitBig();
+  addEventListener("resize", fitBig);
+  if (document.fonts) document.fonts.ready.then(fitBig);
+
   // Marquee and footer loop
   const words = ["JURNAL INFORMATIKA", "MACHINE LEARNING", "EXPLAINABLE AI", "DATA GEOSPASIAL", "PERINGATAN DINI", "WEB DEVELOPMENT", "REPRODUKSIBILITAS"];
   const strip = words.map((w) => `<span>${w}</span><b>✦</b>`).join("");
