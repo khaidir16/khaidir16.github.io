@@ -86,7 +86,17 @@
   const frame = $(".hero__frame");
   gsap.set(heroChars, { yPercent: 110 });
   gsap.set(frame, { clipPath: "inset(100% 0% 0% 0%)", scale: 1.08 });
-  gsap.set(".hero__big span", { yPercent: 40, autoAlpha: 0 });
+  const bigWord = $(".hero__big span");
+  const bigChars = [...bigWord.textContent].map((c) => {
+    const s = document.createElement("span");
+    s.className = "bch";
+    s.textContent = c;
+    return s;
+  });
+  bigWord.replaceChildren(...bigChars);
+  bigWord.classList.add("is-split");
+  gsap.set(bigChars, { yPercent: 70, autoAlpha: 0 });
+  gsap.set(".hero__hello", { clipPath: "inset(-30% 100% -30% -10%)" });
   gsap.set([".hero__hello", ".hero__role", ".hero__bio", ".hero__city", ".hero__right", ".scroll-cue"], { autoAlpha: 0, y: 24 });
   // Only fade the header: a transform on it would trap the fixed mobile menu inside the header box.
   gsap.set(".header", { autoAlpha: 0 });
@@ -105,9 +115,10 @@
 
   function heroIntro() {
     const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-    tl.to(".hero__big span", { yPercent: 0, autoAlpha: 1, duration: 1.6 }, 0)
-      .to(frame, { clipPath: "inset(0% 0% 0% 0%)", scale: 1, duration: 1.6 }, 0.15)
-      .to(".hero__hello", { autoAlpha: 1, y: 0, duration: 1 }, 0.2)
+    tl.to(bigChars, { yPercent: 0, autoAlpha: 1, duration: 1.4, stagger: { each: 0.06, from: "center" } }, 0)
+      .to(frame, { clipPath: "inset(0% 0% 0% 0%)", scale: 1, duration: 1.6, clearProps: "clipPath" }, 0.15)
+      .to(".hero__hello", { autoAlpha: 1, y: 0, duration: 0.5 }, 0.2)
+      .to(".hero__hello", { clipPath: "inset(-30% -10% -30% -10%)", duration: 1.6, ease: "power2.inOut", clearProps: "clipPath" }, 0.2)
       .to(heroChars, { yPercent: 0, duration: 1.2, stagger: 0.025 }, 0.25)
       .to([".hero__role", ".hero__bio", ".hero__city"], { autoAlpha: 1, y: 0, duration: 1, stagger: 0.1 }, 0.6)
       .to(".hero__right", { autoAlpha: 1, y: 0, duration: 1, onStart: countUp }, 0.75)
@@ -160,6 +171,93 @@
       gx(rx * 80);
     });
   }
+  /* ---------- Hero: backdrop letters lift toward the cursor ---------- */
+  if (finePointer) {
+    const lifts = bigChars.map((c) => gsap.quickTo(c, "y", { duration: 0.6, ease: "power3" }));
+    const reach = () => innerWidth * 0.16;
+    $(".hero").addEventListener("mousemove", (e) => {
+      bigChars.forEach((c, i) => {
+        const r = c.getBoundingClientRect();
+        const d = Math.abs(e.clientX - (r.left + r.width / 2));
+        lifts[i](-Math.max(0, 1 - d / reach()) * r.height * 0.05);
+      });
+    });
+    $(".hero").addEventListener("mouseleave", () => lifts.forEach((l) => l(0)));
+  }
+
+  /* ---------- Hero: draggable photo ---------- */
+  const photoBox = $(".hero__photo");
+  const photoImg = $("[data-photo]");
+  gsap.to(photoImg, { y: -12, duration: 2.8, ease: "sine.inOut", yoyo: true, repeat: -1 });
+  frame.classList.add("is-draggable");
+  const cursorEl = $(".cursor");
+  const cursorText = $(".cursor__ring em");
+  let drag = null;
+  frame.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || !frame.classList.contains("has-photo")) return;
+    // Touch keeps vertical page scroll and only starts dragging on a horizontal swipe.
+    drag = {
+      id: e.pointerId,
+      sx: e.clientX,
+      sy: e.clientY,
+      ox: gsap.getProperty(frame, "x"),
+      oy: gsap.getProperty(frame, "y"),
+      lx: e.clientX,
+      active: e.pointerType !== "touch"
+    };
+    if (drag.active) beginDrag(e);
+  });
+  function beginDrag(e) {
+    frame.setPointerCapture(e.pointerId);
+    drag.active = true;
+    photoBox.classList.add("is-dragging");
+    gsap.killTweensOf(frame, "x,y,rotation");
+    gsap.to(frame, { scale: 1.04, duration: 0.4, ease: "power3" });
+    gsap.to(".hero__hint", { autoAlpha: 0, duration: 0.3 });
+  }
+  frame.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dxp = e.clientX - drag.sx;
+    const dyp = e.clientY - drag.sy;
+    if (!drag.active) {
+      if (Math.abs(dxp) > 8 && Math.abs(dxp) > Math.abs(dyp)) beginDrag(e);
+      else if (Math.abs(dyp) > 8) drag = null;
+      return;
+    }
+    e.preventDefault();
+    gsap.set(frame, { x: drag.ox + dxp, y: drag.oy + dyp });
+    const tilt = gsap.utils.clamp(-14, 14, (e.clientX - drag.lx) * 0.9);
+    gsap.to(frame, { rotation: tilt, duration: 0.4, ease: "power3", overwrite: "auto" });
+    drag.lx = e.clientX;
+  });
+  const release = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const wasActive = drag.active;
+    drag = null;
+    if (!wasActive) return;
+    gsap.to(frame, {
+      x: 0,
+      y: 0,
+      rotation: 0,
+      scale: 1,
+      duration: 1.6,
+      ease: "elastic.out(1, 0.35)",
+      onComplete: () => photoBox.classList.remove("is-dragging")
+    });
+  };
+  frame.addEventListener("pointerup", release);
+  frame.addEventListener("pointercancel", release);
+  if (finePointer) {
+    frame.addEventListener("mouseenter", () => {
+      cursorText.textContent = "GESER";
+      cursorEl.classList.add("is-view");
+    });
+    frame.addEventListener("mouseleave", () => {
+      cursorEl.classList.remove("is-view");
+      cursorText.textContent = "LIHAT";
+    });
+  }
+
   gsap.to(".hero__big", {
     yPercent: 35,
     ease: "none",
