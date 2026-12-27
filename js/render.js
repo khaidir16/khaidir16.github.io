@@ -45,6 +45,10 @@
     })
   );
   $("[data-github-label]").textContent = `github.com/${P.github}`;
+  const wa = P.whatsapp;
+  $$("[data-whatsapp]").forEach((a) => (a.href = `https://wa.me/${wa}?text=${encodeURIComponent("Halo Khaidir, saya melihat portofolio Anda.")}`));
+  // 6285750281871 -> +62 857-5028-1871
+  $("[data-whatsapp-label]").textContent = `+${wa.slice(0, 2)} ${wa.slice(2, 5)}-${wa.slice(5, 9)}-${wa.slice(9)}`;
   $$("[data-instagram]").forEach((a) => (a.href = `https://www.instagram.com/${P.instagram}/`));
   $("[data-instagram-label]").textContent = `@${P.instagram}`;
 

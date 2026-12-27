@@ -471,6 +471,10 @@ a.row:hover::before { opacity: 1; }
 .btn { display: inline-flex; align-items: center; gap: 16px; margin-top: 34px; padding: 20px 30px; border-radius: 60px; background: var(--accent); font: 500 13px/1 var(--mono); letter-spacing: 0.2em; transition: background 0.3s; }
 .btn:hover { background: var(--accent-2); }
 .btn:hover .arrow { width: 44px; }
+.contact__btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.contact__btns .btn { margin-top: 0; }
+.btn--ghost { background: none; border: 1px solid rgba(139, 61, 255, 0.6); }
+.btn--ghost:hover { background: rgba(139, 61, 255, 0.18); }
 .contact__list li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line); align-items: baseline; }
 .contact__list li:last-child { border-bottom: 1px solid var(--line); }
 .contact__list span { font: 500 11px/1 var(--mono); letter-spacing: 0.2em; color: var(--muted); }

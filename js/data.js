@@ -11,6 +11,8 @@ window.PORTFOLIO = {
     city: "Makassar, Indonesia",
     tagline: ["Mengubah data", "menjadi keputusan", "dan aplikasi."],
     email: "ammuparocca@gmail.com",
+    // International format without "+" or spaces, as wa.me expects.
+    whatsapp: "6285750281871",
     github: "khaidir16",
     instagram: "rixx_166",
     sinceYear: 2024,
