@@ -211,6 +211,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border: 1px solid rgba(139, 61, 255, 0.35);
 }
 .hero__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; opacity: 0; transition: opacity 0.6s; }
+.hero__frame.has-photo { background: radial-gradient(120% 70% at 50% 100%, var(--accent-2) 0%, var(--accent-3) 55%, #120a22 100%); }
 .hero__frame.has-photo img { opacity: 1; }
 .hero__frame.has-photo .hero__mono { display: none; }
 .hero__mono {
