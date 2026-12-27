@@ -6,9 +6,9 @@ Situs: <https://khaidir16.github.io/>
 
 ## Mengganti foto
 
-Simpan foto sebagai `assets/foto.webp`. Foto potret dengan rasio 3:4 paling pas. Selama file itu belum ada, bingkai hero menampilkan monogram "MKN".
+Foto hero diatur oleh daftar `profile.photos` di `js/data.js`. Foto pertama tampil saat halaman dibuka. Pengunjung bisa menggeser, melempar, atau mengetuk foto untuk melihat foto berikutnya.
 
-Untuk memakai nama atau format lain, ubah `profile.photo` di `js/data.js`.
+Pakai foto yang latarnya sudah dihapus (PNG atau WebP transparan) dengan tinggi sekitar 1000 piksel, lalu simpan di `assets/`. Selama foto pertama belum bisa dimuat, bingkai hero menampilkan monogram "MKN".
 
 ## Mengubah isi
 

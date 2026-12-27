@@ -240,7 +240,7 @@
 
   setupPhotoDrag(true);
   heroParticles();
-  gsap.to($("[data-photo]"), { y: -12, duration: 2.8, ease: "sine.inOut", yoyo: true, repeat: -1 });
+  gsap.to([$("[data-photo]"), $(".hero__next")], { y: -12, duration: 2.8, ease: "sine.inOut", yoyo: true, repeat: -1 });
 
   /* ---------- Hero: scroll ---------- */
   gsap.to(".hero__big", {
@@ -496,28 +496,45 @@
     });
   }
 
-  /* ---------- Hero: draggable photo ---------- */
+  /* ---------- Hero: draggable photo stack ---------- */
   // Dragging is user initiated, so it stays on even when the OS asks for reduced motion.
   function setupPhotoDrag(motion) {
     const frame = $(".hero__frame");
     const photoBox = $(".hero__photo");
+    const img = $("[data-photo]");
+    const next = $(".hero__next");
+    const hint = $(".hero__hint");
+    const countEl = $("[data-photo-count]");
     const cursorEl = $(".cursor");
     const cursorText = $(".cursor__ring em");
+    const profile = (window.PORTFOLIO || {}).profile || {};
+    const photos = profile.photos || [profile.photo];
+    const many = photos.length > 1;
+    let index = 0;
+    let busy = false;
     let drag = null;
+
+    const showCount = () => (countEl.textContent = many ? `${index + 1}/${photos.length}` : "");
+    const prepareNext = () => many && (next.src = photos[(index + 1) % photos.length]);
+    const threshold = () => Math.min(170, frame.offsetWidth * 0.3);
+    showCount();
+    prepareNext();
+    gsap.set(next, { scale: 0.86, transformOrigin: "50% 100%" });
     frame.classList.add("is-draggable");
 
     frame.addEventListener("pointerdown", (e) => {
-      if (e.button !== 0 || !frame.classList.contains("has-photo")) return;
+      if (busy || e.button !== 0 || !frame.classList.contains("has-photo")) return;
       // Touch keeps vertical page scroll and only starts dragging on a horizontal swipe.
       drag = {
         id: e.pointerId,
         sx: e.clientX,
         sy: e.clientY,
-        ox: gsap.getProperty(frame, "x"),
-        oy: gsap.getProperty(frame, "y"),
+        dx: 0,
+        dy: 0,
         lx: e.clientX,
         ly: e.clientY,
         lt: performance.now(),
+        t0: performance.now(),
         vx: 0,
         vy: 0,
         active: e.pointerType !== "touch"
@@ -532,15 +549,16 @@
       photoBox.classList.add("is-dragging");
       gsap.killTweensOf(frame);
       gsap.to(frame, { scale: 1.05, duration: 0.4, ease: "power3" });
-      gsap.to(".hero__hint", { autoAlpha: 0, duration: 0.3 });
+      gsap.to(hint, { autoAlpha: 0, duration: 0.3 });
+      if (many) gsap.set(next, { autoAlpha: 0, scale: 0.86, transformOrigin: "50% 100%" });
     }
     frame.addEventListener("pointermove", (e) => {
       if (!drag || e.pointerId !== drag.id) return;
-      const dxp = e.clientX - drag.sx;
-      const dyp = e.clientY - drag.sy;
+      drag.dx = e.clientX - drag.sx;
+      drag.dy = e.clientY - drag.sy;
       if (!drag.active) {
-        if (Math.abs(dxp) > 8 && Math.abs(dxp) > Math.abs(dyp)) beginDrag(e);
-        else if (Math.abs(dyp) > 8) drag = null;
+        if (Math.abs(drag.dx) > 8 && Math.abs(drag.dx) > Math.abs(drag.dy)) beginDrag(e);
+        else if (Math.abs(drag.dy) > 8) drag = null;
         return;
       }
       e.preventDefault();
@@ -548,34 +566,72 @@
       const dt = Math.max(1, now - drag.lt);
       drag.vx = drag.vx * 0.6 + ((e.clientX - drag.lx) / dt) * 1000 * 0.4;
       drag.vy = drag.vy * 0.6 + ((e.clientY - drag.ly) / dt) * 1000 * 0.4;
-      gsap.set(frame, { x: drag.ox + dxp, y: drag.oy + dyp });
+      gsap.set(frame, { x: drag.dx, y: drag.dy });
       if (motion) gsap.to(frame, { rotation: gsap.utils.clamp(-16, 16, drag.vx * 0.012), duration: 0.4, ease: "power3", overwrite: "auto" });
+      // The next photo comes forward as the current one moves away.
+      if (many) {
+        const p = Math.min(1, Math.hypot(drag.dx, drag.dy) / threshold());
+        gsap.set(next, { autoAlpha: p * 0.9, scale: 0.86 + 0.1 * p });
+      }
       drag.lx = e.clientX;
       drag.ly = e.clientY;
       drag.lt = now;
     });
+
     const release = (e) => {
       if (!drag || e.pointerId !== drag.id) return;
-      const { active, vx, vy } = drag;
+      const { active, vx, vy, dx, dy, t0 } = drag;
       drag = null;
+      const dist = Math.hypot(dx, dy);
+      const tap = e.type === "pointerup" && dist < 6 && performance.now() - t0 < 400;
+      if (many && tap) return swap(-1, 0);
       if (!active) return;
-      const done = () => photoBox.classList.remove("is-dragging");
-      if (!motion) return gsap.to(frame, { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.5, ease: "power2.out", onComplete: done });
-      // Let the photo glide with the throw velocity, then spring home.
-      const clampV = gsap.utils.clamp(-2600, 2600);
-      gsap
-        .timeline({ onComplete: done })
-        .to(frame, {
-          x: `+=${clampV(vx) * 0.16}`,
-          y: `+=${clampV(vy) * 0.16}`,
-          rotation: gsap.utils.clamp(-28, 28, vx * 0.02),
-          duration: 0.45,
-          ease: "power3.out"
-        })
-        .to(frame, { x: 0, y: 0, rotation: 0, scale: 1, duration: 1.7, ease: "elastic.out(1, 0.32)" });
+      if (many && (dist > threshold() || Math.hypot(vx, vy) > 1100)) {
+        const ux = dx + vx * 0.2;
+        const uy = dy + vy * 0.2;
+        const len = Math.hypot(ux, uy) || 1;
+        return swap(ux / len, uy / len);
+      }
+      springBack();
     };
     frame.addEventListener("pointerup", release);
     frame.addEventListener("pointercancel", release);
+
+    function settle() {
+      photoBox.classList.remove("is-dragging");
+      gsap.to(hint, { autoAlpha: 1, duration: 0.5, delay: 0.3 });
+    }
+    function springBack() {
+      if (many) gsap.to(next, { autoAlpha: 0, scale: 0.86, duration: 0.4, ease: "power2.out" });
+      if (!motion) return gsap.to(frame, { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.5, ease: "power2.out", onComplete: settle });
+      gsap.to(frame, { x: 0, y: 0, rotation: 0, scale: 1, duration: 1.7, ease: "elastic.out(1, 0.32)", onComplete: settle });
+    }
+    // Throw the current photo off screen, bring the next one forward, then swap their sources.
+    function swap(ux, uy) {
+      busy = true;
+      photoBox.classList.add("is-dragging");
+      gsap.to(hint, { autoAlpha: 0, duration: 0.2 });
+      index = (index + 1) % photos.length;
+      const finish = () => {
+        img.src = photos[index];
+        const ready = img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+        ready.then(() => {
+          gsap.set(frame, { x: 0, y: 0, rotation: 0, scale: 1, autoAlpha: 1 });
+          gsap.set(next, { autoAlpha: 0, scale: 0.86 });
+          showCount();
+          prepareNext();
+          settle();
+          busy = false;
+        });
+      };
+      if (!motion) return finish();
+      const far = Math.max(innerWidth, innerHeight);
+      gsap
+        .timeline({ onComplete: finish })
+        .to(frame, { x: `+=${ux * far}`, y: `+=${uy * far * 0.6}`, rotation: ux * 40, autoAlpha: 0, duration: 0.6, ease: "power2.in" }, 0)
+        .fromTo(next, { autoAlpha: gsap.getProperty(next, "opacity"), scale: gsap.getProperty(next, "scaleX") || 0.86 }, { autoAlpha: 1, scale: 1, duration: 0.75, ease: "back.out(1.7)" }, 0.05);
+    }
+
     if (motion && finePointer) {
       frame.addEventListener("mouseenter", () => {
         cursorText.textContent = "GESER";

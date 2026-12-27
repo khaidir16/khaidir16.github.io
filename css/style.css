@@ -269,17 +269,22 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s;
 }
 .hero__photo.is-dragging .hero__frame::before { opacity: 1; transform: scale(1.18); }
-.hero__frame.has-photo img {
+.hero__frame.has-photo img,
+.hero__next {
   position: relative;
   display: block;
   width: auto;
   height: auto;
+  max-width: 100%;
   max-height: calc(100svh - 120px);
   margin-inline: auto;
   opacity: 1;
   -webkit-mask-image: linear-gradient(180deg, #000 84%, transparent 100%);
   mask-image: linear-gradient(180deg, #000 84%, transparent 100%);
 }
+/* The next photo waits behind the current one, bottom aligned, and shows while the current one is dragged. */
+.hero__next { position: absolute; left: 0; right: 0; bottom: 0; visibility: hidden; opacity: 0; pointer-events: none; }
+.hero__hint b { font-weight: 600; color: var(--accent); }
 .hero__frame.has-photo .hero__mono { display: none; }
 .hero__frame.is-draggable { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .hero__photo.is-dragging { z-index: 3; }
@@ -471,6 +476,8 @@ a.row:hover::before { opacity: 1; }
 @media (max-width: 1100px) {
   .hero__inner { grid-template-columns: 1fr 1fr; }
   .hero__photo { grid-column: 2; grid-row: 1; width: 110%; }
+  /* Reserve the height of the tallest photo so the content below stays put when the photos swap. */
+  .hero__frame.has-photo { aspect-ratio: 900 / 1013; display: flex; flex-direction: column; justify-content: flex-end; }
   .hero__left { padding-bottom: 40px; }
   .hero__right { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; max-width: none; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 40px; padding-top: 30px; }
   .hero__right .stats { margin-top: 0; grid-template-columns: repeat(3, 1fr); }

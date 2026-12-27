@@ -38,7 +38,10 @@
   // Photo: falls back to the monogram until assets/foto.webp exists.
   const photo = $("[data-photo]");
   photo.addEventListener("load", () => photo.closest(".hero__frame").classList.add("has-photo"));
-  photo.src = P.photo;
+  const photos = P.photos || [P.photo];
+  photo.src = photos[0];
+  // Preload the other photos so the swap after a drag shows no blank frame.
+  photos.slice(1).forEach((src) => (new Image().src = src));
 
   // Scale the backdrop word so it spans the full content width at any viewport.
   const big = $(".hero__big");

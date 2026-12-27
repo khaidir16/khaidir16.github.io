@@ -14,7 +14,8 @@ window.PORTFOLIO = {
     github: "khaidir16",
     instagram: "rixx_166",
     sinceYear: 2024,
-    photo: "assets/foto.webp",
+    // The first photo shows on load; dragging or tapping the photo cycles through the rest.
+    photos: ["assets/foto.webp", "assets/foto-2.webp", "assets/foto-3.webp"],
     quote: "Data baru berguna setelah orang bisa memakainya untuk memutuskan sesuatu."
   },
 
