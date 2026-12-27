@@ -382,13 +382,25 @@
       delay: (i % 3) * 0.12 + 0.2,
       scrollTrigger: { trigger: card, start: "top 88%" }
     });
+    const delay = (i % 3) * 0.12 + 0.45;
+    gsap.from($(".card__desc", card), { y: 18, autoAlpha: 0, filter: "blur(6px)", duration: 1, ease: "expo.out", delay, clearProps: "filter", scrollTrigger: { trigger: card, start: "top 88%" } });
+    gsap.from($$(".card__tech li", card), { y: 14, scale: 0.6, autoAlpha: 0, duration: 0.7, ease: "back.out(2.4)", stagger: 0.07, delay: delay + 0.2, scrollTrigger: { trigger: card, start: "top 88%" } });
+    const cta = $(".card__cta", card);
+    if (cta) gsap.from(cta, { yPercent: 180, autoAlpha: 0, duration: 0.9, ease: "back.out(1.8)", delay: delay + 0.3, scrollTrigger: { trigger: card, start: "top 88%" } });
+    ScrollTrigger.create({ trigger: card, start: "top 88%", once: true, onEnter: () => gsap.delayedCall(delay - 0.2, () => scramble($(".card__name", card), 0.9)) });
+    gsap.fromTo(media, { "--py": "-5%" }, { "--py": "5%", ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: true } });
     if (finePointer) {
       const rx = gsap.quickTo(media, "rotationX", { duration: 0.6, ease: "power3" });
       const ry = gsap.quickTo(media, "rotationY", { duration: 0.6, ease: "power3" });
+      const glare = $(".card__glare", card);
       card.addEventListener("mousemove", (e) => {
         const r = media.getBoundingClientRect();
-        ry(((e.clientX - r.left) / r.width - 0.5) * 10);
-        rx(((e.clientY - r.top) / r.height - 0.5) * -10);
+        const fx = (e.clientX - r.left) / r.width;
+        const fy = (e.clientY - r.top) / r.height;
+        ry((fx - 0.5) * 12);
+        rx((fy - 0.5) * -12);
+        glare.style.setProperty("--gx", `${fx * 100}%`);
+        glare.style.setProperty("--gy", `${fy * 100}%`);
       });
       card.addEventListener("mouseleave", () => {
         rx(0);
@@ -396,6 +408,22 @@
       });
     }
   });
+
+  // Cards lean with the scroll speed and settle back when scrolling stops.
+  if ($(".cards .card")) {
+    const lean = gsap.quickTo(".cards", "skewY", { duration: 0.6, ease: "power3" });
+    const settle = gsap.delayedCall(0.12, () => lean(0)).pause();
+    ScrollTrigger.create({
+      trigger: ".cards",
+      start: "top bottom",
+      end: "bottom top",
+      onUpdate: (self) => {
+        lean(gsap.utils.clamp(-3, 3, self.getVelocity() / -400));
+        settle.restart(true);
+      },
+      onToggle: () => lean(0)
+    });
+  }
 
   /* ---------- Research and archive rows ---------- */
   [".papers li", ".rows li"].forEach((sel) => {

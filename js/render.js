@@ -65,16 +65,22 @@
   const featured = D.featured.map((id) => byId[id]).filter(Boolean);
   $("[data-featured]").innerHTML = featured
     .map((p, i) => {
+      const open = p.url && !p.private;
+      const tech = p.tech.split("·").map((t) => `<li>${esc(t.trim())}</li>`).join("");
       const inner = `
         <div class="card__media">
           ${p.img ? `<img src="${esc(p.img)}" alt="Tangkapan layar ${esc(p.name)}" loading="lazy" />` : `<div class="card__type">${esc(p.name)}</div>`}
+          <span class="card__glare" aria-hidden="true"></span>
+          ${open ? `<span class="card__cta" aria-hidden="true">BUKA PROYEK <i class="card__cta-arrow">↗</i></span>` : ""}
         </div>
         <div class="card__meta">
           <span class="card__num">${pad(i + 1)}</span>
           <h3 class="card__name">${esc(p.name)}</h3>
           <p class="card__tag">${esc((p.cover || p.tech).toUpperCase())}</p>
+          <p class="card__desc">${esc(p.about || p.desc)}</p>
+          <ul class="card__tech" aria-label="Teknologi">${tech}</ul>
         </div>`;
-      return p.url && !p.private
+      return open
         ? `<a class="card" href="${esc(p.url)}" target="_blank" rel="noopener">${inner}</a>`
         : `<div class="card is-private">${inner}<span class="badge">PRIVAT</span></div>`;
     })
