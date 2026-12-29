@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex" />
+  <title>OG template</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <!-- Template for assets/og.png (1200x630). Rendered by scripts/build_assets.py. -->
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { width: 1200px; height: 630px; overflow: hidden; position: relative; background: #0a0810; color: #f2eff7; font-family: "Inter", sans-serif; }
+    .aurora { position: absolute; inset: -20%; background:
+      radial-gradient(40% 50% at 72% 40%, rgba(139, 61, 255, 0.75), transparent 70%),
+      radial-gradient(35% 40% at 18% 85%, rgba(66, 150, 190, 0.45), transparent 70%),
+      radial-gradient(30% 35% at 95% 95%, rgba(214, 80, 160, 0.35), transparent 70%); filter: blur(30px); }
+    .big { position: absolute; left: -10px; top: 18px; font: 400 236px/0.9 "Anton", sans-serif; letter-spacing: 0.01em; color: transparent; -webkit-text-stroke: 1.5px rgba(185, 140, 255, 0.28); white-space: nowrap; }
+    .photo { position: absolute; right: 40px; bottom: 0; height: 600px; filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.6)); }
+    .panel { position: absolute; left: 60px; bottom: 60px; width: 640px; padding: 40px 44px; border-radius: 36px;
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 30px 80px rgba(0, 0, 0, 0.45); backdrop-filter: blur(24px) saturate(160%); }
+    .hello { font: 500 15px/1 "JetBrains Mono", monospace; letter-spacing: 0.24em; color: #cdb6ff; }
+    h1 { margin-top: 16px; font: 400 84px/0.95 "Anton", sans-serif; text-transform: uppercase; }
+    h1 span { color: #a66bff; }
+    .role { margin-top: 18px; font-size: 24px; color: #d9d3e4; }
+    .row { display: flex; gap: 12px; margin-top: 26px; }
+    .pill { padding: 11px 18px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.08); font: 500 14px/1 "JetBrains Mono", monospace; letter-spacing: 0.12em; }
+    .pill--accent { background: linear-gradient(150deg, #9d5cff, #6a22d6); border-color: rgba(255, 255, 255, 0.35); }
+  </style>
+</head>
+<body>
+  <div class="aurora"></div>
+  <div class="big">PORTOFOLIO</div>
+  <img class="photo" src="../assets/foto.webp" alt="" />
+  <div class="panel">
+    <p class="hello">PORTOFOLIO · PORTFOLIO</p>
+    <h1>Muh. Khaidir <span>Nur</span></h1>
+    <p class="role">Data Scientist &amp; Web Developer</p>
+    <div class="row">
+      <span class="pill pill--accent">KHAIDIR16.GITHUB.IO</span>
+      <span class="pill">MAKASSAR, INDONESIA</span>
+    </div>
+  </div>
+</body>
+</html>

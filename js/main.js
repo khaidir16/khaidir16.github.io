@@ -6,6 +6,7 @@
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const hasGsap = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
   const counts = window.PORTFOLIO_COUNTS || {};
+  const T = window.T || ((k) => k);
 
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -100,7 +101,7 @@
   bigWord.classList.add("is-split");
   gsap.set(bigChars, { yPercent: 70, autoAlpha: 0 });
   gsap.set(".hero__hello", { clipPath: "inset(-30% 100% -30% -10%)" });
-  gsap.set([".hero__hello", ".hero__role", ".hero__bio", ".hero__city", ".hero__right", ".scroll-cue"], { autoAlpha: 0, y: 24 });
+  gsap.set([".hero__hello", ".hero__role", ".hero__bio", ".hero__city", ".hero__actions", ".hero__right", ".scroll-cue"], { autoAlpha: 0, y: 24 });
   // Only fade the header: a transform on it would trap the fixed mobile menu inside the header box.
   gsap.set(".header", { autoAlpha: 0 });
 
@@ -144,7 +145,7 @@
       .to(".hero__hello", { clipPath: "inset(-30% -10% -30% -10%)", duration: 1.6, ease: "power2.inOut", clearProps: "clipPath" }, 0.2)
       .to(heroChars, { yPercent: 0, duration: 1.2, stagger: 0.025, onComplete: () => $$(".hero__word").forEach((w) => (w.style.overflow = "visible")) }, 0.25)
       .add(() => scramble($(".hero__role"), 1.4), 0.6)
-      .to([".hero__role", ".hero__bio", ".hero__city"], { autoAlpha: 1, y: 0, duration: 1, stagger: 0.1 }, 0.6)
+      .to([".hero__role", ".hero__bio", ".hero__city", ".hero__actions"], { autoAlpha: 1, y: 0, duration: 1, stagger: 0.1 }, 0.6)
       .add(() => scramble($("[data-city]"), 1), 0.8)
       .to(".hero__right", { autoAlpha: 1, y: 0, duration: 1, onStart: countUp }, 0.75)
       .to(".scroll-cue", { autoAlpha: 1, y: 0, duration: 1 }, 0.9)
@@ -426,11 +427,25 @@
   }
 
   /* ---------- Research and archive rows ---------- */
-  [".papers li", ".rows li"].forEach((sel) => {
-    ScrollTrigger.batch(sel, {
-      start: "top 92%",
-      onEnter: (els) => gsap.from(els, { y: 40, autoAlpha: 0, duration: 0.9, ease: "expo.out", stagger: 0.06 })
-    });
+  const rowEnter = {
+    start: "top 92%",
+    onEnter: (els) => gsap.from(els, { y: 40, autoAlpha: 0, duration: 0.9, ease: "expo.out", stagger: 0.06 })
+  };
+  ScrollTrigger.batch(".papers li", rowEnter);
+  let rowTriggers = ScrollTrigger.batch(".rows li", rowEnter);
+
+  // render.js fires this after the archive filter changes. The scroll entrance would fight the filter animation, so it stops here.
+  document.addEventListener("archive:filter", (e) => {
+    if (rowTriggers) {
+      rowTriggers.forEach((t) => t.kill());
+      rowTriggers = null;
+    }
+    const shown = e.detail.shown;
+    gsap.killTweensOf($$(".rows li"));
+    gsap.set($$(".rows li"), { clearProps: "transform,opacity,visibility" });
+    gsap.from(shown.slice(0, 12), { y: 26, autoAlpha: 0, duration: 0.7, ease: "expo.out", stagger: 0.035 });
+    gsap.fromTo(".archive__count strong", { scale: 1.35, color: "#ffffff" }, { scale: 1, color: "#8b3dff", duration: 0.6, ease: "back.out(2)", clearProps: "color,transform" });
+    ScrollTrigger.refresh();
   });
 
   if (finePointer) {
@@ -539,7 +554,7 @@
 
   /* ---------- Glass: jelly press ---------- */
   // Pressed glass controls squash and spring back like a drop of liquid.
-  $$(".btn, .header__cta, .copy, .skills li").forEach((el) => {
+  $$(".btn, .header__cta, .copy, .skills li, .chip, .lang").forEach((el) => {
     el.addEventListener("pointerdown", () => {
       gsap.fromTo(el, { scaleX: 1.08, scaleY: 0.9 }, { scaleX: 1, scaleY: 1, duration: 0.9, ease: "elastic.out(1, 0.35)", overwrite: "auto" });
     });
@@ -683,12 +698,12 @@
 
     if (motion && finePointer) {
       frame.addEventListener("mouseenter", () => {
-        cursorText.textContent = "GESER";
+        cursorText.textContent = T("drag");
         cursorEl.classList.add("is-view");
       });
       frame.addEventListener("mouseleave", () => {
         cursorEl.classList.remove("is-view");
-        cursorText.textContent = "LIHAT";
+        cursorText.textContent = T("view");
       });
     }
   }

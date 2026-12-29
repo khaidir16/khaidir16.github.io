@@ -20,6 +20,33 @@ Semua teks, proyek, riset, keahlian, dan kontak ada di `js/data.js`.
 - `profile.services`: alamat situs jasa untuk menu "Jasa" dan tombol "Pesan jasa".
 - `research`: daftar paper di bagian "Riset & jurnal".
 - `img`: screenshot di `assets/shots/` untuk kartu dan pratinjau hover.
+- `categories` dan `cat`: kategori filter di bagian "Semua proyek". Setiap proyek boleh masuk lebih dari satu kategori.
+- `experience`: daftar pengalaman kerja di bagian "Tentang", dengan `points` untuk rincian tugas.
+- `certificates`: daftar sertifikat dengan format `{ name, issuer, year, url }`. Bagian "Sertifikat" baru tampil setelah daftar ini berisi.
+
+## Dua bahasa
+
+Situs tampil dalam bahasa Indonesia, dan `?lang=en` menampilkan versi bahasa Inggris. Tombol ID/EN di header menyimpan pilihan pengunjung di `localStorage`.
+
+- Teks yang tertulis di `index.html` diterjemahkan lewat atribut `data-i18n`, `data-i18n-html`, dan `data-i18n-attr`. Terjemahannya ada di kamus `STR` dalam `js/i18n.js`.
+- Teks dari `js/data.js` diterjemahkan lewat field `en` di objek yang sama, misalnya `{ desc: "...", en: { desc: "..." } }`. Pada versi Inggris, isi `en` menggantikan field yang bernama sama. Field yang tidak punya `en` tetap tampil dalam bahasa Indonesia.
+
+## CV dan gambar pratinjau tautan
+
+Tombol "Unduh CV" membuka PDF di `assets/cv/` sesuai bahasa halaman. PDF itu dicetak dari `cv.html`, yang mengambil isinya dari `js/data.js`. Gambar pratinjau tautan untuk WhatsApp, LinkedIn, dan media sosial lain (`assets/og.png`, 1200×630) dibuat dari `scripts/og.html`.
+
+Setelah `js/data.js` berubah, buat ulang kedua PDF dan gambar itu:
+
+```bash
+pip install playwright && playwright install chromium   # sekali saja
+python3 scripts/build_assets.py
+```
+
+Skrip memberi peringatan kalau CV lebih panjang dari satu halaman A4.
+
+## Halaman 404
+
+GitHub Pages menampilkan `404.html` untuk alamat yang tidak ada. Semua tautan di halaman itu memakai path absolut (`/`) karena halaman bisa tampil di alamat sedalam apa pun.
 
 ## Menjalankan secara lokal
 
