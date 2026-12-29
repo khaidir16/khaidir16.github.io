@@ -18,7 +18,7 @@ window.PORTFOLIO = {
     services: "https://khaidir16.github.io/rixx/",
     sinceYear: 2024,
     // The first photo shows on load; dragging or tapping the photo cycles through the rest.
-    photos: ["assets/foto.webp?v=2", "assets/foto-2.webp?v=2", "assets/foto-3.webp"],
+    photos: ["assets/foto.webp?v=2", "assets/foto-3.webp"],
     quote: "Data baru berguna setelah orang bisa memakainya untuk memutuskan sesuatu."
   },
 
