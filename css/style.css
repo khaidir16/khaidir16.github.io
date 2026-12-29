@@ -38,6 +38,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 ::selection { background: var(--accent); color: #fff; }
 
 .accent { color: var(--accent); }
+.link-inline { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .spark { color: var(--accent); display: inline-block; font-size: 22px; }
 
 .arrow {
