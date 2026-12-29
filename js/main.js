@@ -509,6 +509,19 @@
       el.addEventListener("mouseleave", () => cursor.classList.remove("is-view", "is-hover"));
     });
 
+    // Glass panels catch a soft light where the pointer is.
+    document.addEventListener(
+      "pointermove",
+      (e) => {
+        const g = e.target.closest && e.target.closest(".glass");
+        if (!g) return;
+        const r = g.getBoundingClientRect();
+        g.style.setProperty("--lx", `${e.clientX - r.left}px`);
+        g.style.setProperty("--ly", `${e.clientY - r.top}px`);
+      },
+      { passive: true }
+    );
+
     $$(".magnetic").forEach((el) => {
       const mx = gsap.quickTo(el, "x", { duration: 0.6, ease: "power3" });
       const my = gsap.quickTo(el, "y", { duration: 0.6, ease: "power3" });
@@ -523,6 +536,14 @@
       });
     });
   }
+
+  /* ---------- Glass: jelly press ---------- */
+  // Pressed glass controls squash and spring back like a drop of liquid.
+  $$(".btn, .header__cta, .copy, .skills li").forEach((el) => {
+    el.addEventListener("pointerdown", () => {
+      gsap.fromTo(el, { scaleX: 1.08, scaleY: 0.9 }, { scaleX: 1, scaleY: 1, duration: 0.9, ease: "elastic.out(1, 0.35)", overwrite: "auto" });
+    });
+  });
 
   /* ---------- Hero: draggable photo stack ---------- */
   // Dragging is user initiated, so it stays on even when the OS asks for reduced motion.

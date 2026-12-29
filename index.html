@@ -10,12 +10,12 @@
   <meta property="og:title" content="Muh. Khaidir Nur | Portofolio" />
   <meta property="og:description" content="Data scientist dan web developer dari Makassar, Indonesia." />
   <meta property="og:image" content="https://khaidir16.github.io/assets/shots/flood.webp" />
-  <meta name="theme-color" content="#09080d" />
+  <meta name="theme-color" content="#0b0912" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=202612291300" />
+  <link rel="stylesheet" href="css/style.css?v=202612291517" />
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body class="is-loading">
@@ -31,9 +31,11 @@
 
   <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><em>LIHAT</em></div></div>
   <div class="progress" aria-hidden="true"><span></span></div>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="grain" aria-hidden="true"></div>
 
   <header class="header">
+    <div class="header__bg glass" aria-hidden="true"></div>
     <a class="logo magnetic" href="#top" aria-label="Kembali ke atas">MKN<span class="accent">.</span></a>
     <nav class="nav" aria-label="Navigasi utama">
       <a href="#work">Proyek</a>
@@ -43,7 +45,7 @@
       <a data-services href="https://khaidir16.github.io/rixx/" target="_blank" rel="noopener">Jasa</a>
       <a href="#contact">Kontak</a>
     </nav>
-    <a class="header__cta magnetic" href="#contact">HUBUNGI SAYA</a>
+    <a class="header__cta glass magnetic" href="#contact">HUBUNGI SAYA</a>
     <button class="burger" aria-label="Buka menu" aria-expanded="false"><span></span><span></span></button>
   </header>
 
@@ -69,17 +71,17 @@
           <img class="hero__next" alt="" aria-hidden="true" draggable="false" />
           <div class="hero__frame">
             <img data-photo alt="Foto Muh. Khaidir Nur" draggable="false" />
-            <span class="hero__hint" aria-hidden="true"><i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M3 12h18"/></svg></i> GESER FOTO <b data-photo-count></b></span>
+            <span class="hero__hint glass" aria-hidden="true"><i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M3 12h18"/></svg></i> GESER FOTO <b data-photo-count></b></span>
             <div class="hero__mono" aria-hidden="true">MKN</div>
           </div>
         </div>
 
         <div class="hero__right">
           <div class="hero__lead">
-            <span class="hero__badge" aria-hidden="true">✦</span>
+            <span class="hero__badge glass" aria-hidden="true">✦</span>
             <p class="hero__tagline" data-tagline></p>
           </div>
-          <ul class="stats">
+          <ul class="stats glass">
             <li><strong data-count="years">0</strong><span>TAHUN<br />BERKARYA</span></li>
             <li><strong data-count="projects">0</strong><span>PROYEK &amp;<br />RISET</span></li>
             <li><strong data-count="skills">0</strong><span>BAHASA<br />&amp; TOOLS</span></li>
@@ -89,7 +91,7 @@
       <a class="scroll-cue" href="#work"><span>SCROLL</span><i></i></a>
     </section>
 
-    <div class="marquee" aria-hidden="true"><div class="marquee__track" data-marquee></div></div>
+    <div class="marquee glass" aria-hidden="true"><div class="marquee__track" data-marquee></div></div>
 
     <section class="work" id="work">
       <div class="section-head">
@@ -104,7 +106,7 @@
         <h2 class="title">RISET <span class="accent">&amp; JURNAL</span></h2>
         <p class="section-note">Saya rutin menulis artikel jurnal informatika. Berikut naskah dan paket reproduksi yang sedang saya kerjakan. Repositori berlabel PRIVAT belum dibuka untuk umum. <a class="link-inline" href="https://khaidir16.github.io/rixx/riset/" target="_blank" rel="noopener">Baca abstraknya</a>.</p>
       </div>
-      <ol class="papers" data-research></ol>
+      <ol class="papers glass" data-research></ol>
     </section>
 
     <section class="archive" id="archive">
@@ -112,7 +114,7 @@
         <h2 class="title">SEMUA <span class="accent">PROYEK</span></h2>
         <p class="archive__count"><strong data-archive-count></strong> PROYEK</p>
       </div>
-      <ul class="rows" data-archive></ul>
+      <ul class="rows glass" data-archive></ul>
       <a class="link-more link-more--center" data-github href="#">LIHAT SEMUANYA DI GITHUB <i class="arrow"></i></a>
       <div class="preview" aria-hidden="true"><img alt="" /><span></span></div>
     </section>
@@ -122,7 +124,7 @@
       <div class="about__grid">
         <div>
           <h4 class="label">PENDIDIKAN</h4>
-          <ul class="edu" data-education></ul>
+          <ul class="edu glass" data-education></ul>
         </div>
         <div>
           <h4 class="label">KEAHLIAN</h4>
@@ -131,9 +133,9 @@
       </div>
 
       <h2 class="title title--sm">ALUR <span class="accent">KERJA</span></h2>
-      <ol class="process" data-process></ol>
+      <ol class="process glass" data-process></ol>
 
-      <div class="quote">
+      <div class="quote glass">
         <span class="quote__mark">“</span>
         <p class="quote__text" data-quote></p>
         <p class="quote__sign">Khaidir</p>
@@ -151,13 +153,13 @@
           <h2 class="title">MARI <span class="accent">BEKERJA SAMA</span> ✦</h2>
           <p class="contact__text">Saya terbuka untuk kolaborasi riset, proyek data, dan pengembangan web. Ceritakan masalahnya, dan kita cari jawabannya bersama.</p>
           <div class="contact__btns">
-            <a class="btn magnetic" data-services href="https://khaidir16.github.io/rixx/" target="_blank" rel="noopener">PESAN JASA <i class="arrow"></i></a>
-            <a class="btn btn--ghost magnetic" data-mailto href="#" target="_blank" rel="noopener">KIRIM EMAIL <i class="arrow"></i></a>
-            <a class="btn btn--ghost magnetic" data-whatsapp href="#" target="_blank" rel="noopener">CHAT WHATSAPP <i class="arrow"></i></a>
+            <a class="btn glass magnetic" data-services href="https://khaidir16.github.io/rixx/" target="_blank" rel="noopener">PESAN JASA <i class="arrow"></i></a>
+            <a class="btn btn--ghost glass magnetic" data-mailto href="#" target="_blank" rel="noopener">KIRIM EMAIL <i class="arrow"></i></a>
+            <a class="btn btn--ghost glass magnetic" data-whatsapp href="#" target="_blank" rel="noopener">CHAT WHATSAPP <i class="arrow"></i></a>
           </div>
         </div>
-        <ul class="contact__list">
-          <li><span>EMAIL</span><p class="contact__mail"><a data-mailto data-email href="#" target="_blank" rel="noopener"></a><button class="copy" type="button" data-copy-email>SALIN</button></p></li>
+        <ul class="contact__list glass">
+          <li><span>EMAIL</span><p class="contact__mail"><a data-mailto data-email href="#" target="_blank" rel="noopener"></a><button class="copy glass" type="button" data-copy-email>SALIN</button></p></li>
           <li><span>WHATSAPP</span><a data-whatsapp data-whatsapp-label href="#" target="_blank" rel="noopener"></a></li>
           <li><span>GITHUB</span><a data-github data-github-label href="#" target="_blank" rel="noopener"></a></li>
           <li><span>INSTAGRAM</span><a data-instagram data-instagram-label href="#" target="_blank" rel="noopener"></a></li>
@@ -175,11 +177,11 @@
     </div>
   </footer>
 
-  <script src="js/data.js?v=202612291300"></script>
-  <script src="js/render.js?v=202612291300"></script>
+  <script src="js/data.js?v=202612291517"></script>
+  <script src="js/render.js?v=202612291517"></script>
   <script src="js/vendor/gsap.min.js"></script>
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/vendor/lenis.min.js"></script>
-  <script src="js/main.js?v=202612291300"></script>
+  <script src="js/main.js?v=202612291517"></script>
 </body>
 </html>

@@ -99,8 +99,8 @@
           <ul class="card__tech" aria-label="Teknologi">${tech}</ul>
         </div>`;
       return open
-        ? `<a class="card" href="${esc(p.url)}" target="_blank" rel="noopener">${inner}</a>`
-        : `<div class="card is-private">${inner}<span class="badge">PRIVAT</span></div>`;
+        ? `<a class="card glass" href="${esc(p.url)}" target="_blank" rel="noopener">${inner}</a>`
+        : `<div class="card glass is-private">${inner}<span class="badge">PRIVAT</span></div>`;
     })
     .join("");
   $("[data-total-projects]").textContent = D.projects.length;
