@@ -28,3 +28,13 @@ python3 -m http.server 8000
 ```
 
 Lalu buka <http://localhost:8000>.
+
+## Mesin pencari
+
+`robots.txt` menunjuk ke peta situs portofolio dan peta situs RIXX. Setelah perubahan tayang, jalankan perintah ini untuk mengabari Bing dan mesin pencari lain yang mendukung IndexNow:
+
+```bash
+python3 scripts/indexnow.py
+```
+
+Berkas `.txt` dengan nama 32 karakter adalah kunci IndexNow dan memang harus publik. Google tidak memakai IndexNow, jadi pendaftarannya lewat Google Search Console.
