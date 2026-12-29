@@ -126,9 +126,10 @@
         )
         .join("");
 
-      // The featured projects of the website, so that the CV fits on one A4 page.
+      // The first 6 featured projects of the website, so that the CV fits on one A4 page.
+      const CV_PROJECTS = 6;
       const byId = Object.fromEntries(D.projects.map((p) => [p.id, p]));
-      const picked = D.featured.map((id) => byId[id]).filter(Boolean);
+      const picked = D.featured.map((id) => byId[id]).filter(Boolean).slice(0, CV_PROJECTS);
       $("[data-projects]").innerHTML = picked
         .map(
           (p) => `<div class="item"><h3>${esc(p.name)}</h3>
