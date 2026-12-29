@@ -15,15 +15,18 @@ window.PORTFOLIO = {
     whatsapp: "6285750281871",
     github: "khaidir16",
     instagram: "rixx_166",
+    services: "https://khaidir16.github.io/rixx/",
     sinceYear: 2024,
     // The first photo shows on load; dragging or tapping the photo cycles through the rest.
     photos: ["assets/foto.webp", "assets/foto-2.webp", "assets/foto-3.webp"],
     quote: "Data baru berguna setelah orang bisa memakainya untuk memutuskan sesuatu."
   },
 
-  featured: ["flood", "musikku", "greencart", "serasi", "prakarsa", "ragam"],
+  featured: ["rixx", "undangan", "flood", "musikku", "greencart", "serasi"],
 
   projects: [
+    { id: "rixx", name: "RIXX", desc: "Situs jasa website, aplikasi, dokumen, dan pendampingan paper dengan nota pesanan yang terkirim ke WhatsApp.", about: "Situs untuk jasa yang saya kerjakan. Pengunjung memilih layanan di nota pesanan, lalu pesannya tersusun otomatis di WhatsApp. Ada juga halaman tiap layanan dan abstrak riset saya.", tech: "Next.js · React · TypeScript", cover: "Situs jasa · Nota WhatsApp", year: 2026, status: "live", url: "https://khaidir16.github.io/rixx/", img: "assets/shots/rixx.webp" },
+    { id: "undangan", name: "Undangan Digital", desc: "Undangan pernikahan interaktif bertema Makassar dengan pilihan warna, lagu, dan foto sendiri.", about: "Undangan pernikahan bertema Makassar dengan kapal pinisi, hitung mundur, dan konfirmasi kehadiran. Nama, warna, lagu, dan fotonya bisa langsung dicoba di halaman.", tech: "React · Web Audio · SVG", cover: "Undangan interaktif", year: 2026, status: "live", url: "https://khaidir16.github.io/rixx/contoh/undangan/", img: "assets/shots/undangan.webp" },
     { id: "musikku", name: "MusikKu", desc: "Pemutar musik gratis bergaya Spotify dengan pencarian langsung, playlist, serta build Android dan iOS.", about: "Aplikasi pemutar musik gratis yang mirip Spotify. Pengguna bisa mencari lagu, menyusun playlist, dan memasang aplikasinya di Android atau iOS.", tech: "JavaScript · HTML · CSS", cover: "Pemutar musik · Web & mobile", year: 2026, status: "live", url: "https://khasic-8137b.web.app/#/", img: "assets/shots/musikku.webp" },
     { id: "flood", name: "Makassar Flood Risk Explorer", desc: "Dasbor offline risiko banjir Kota Makassar: bahaya, keterpaparan, kerentanan, dan penjelasan model SHAP.", about: "Peta interaktif tingkat risiko banjir di tiap wilayah Kota Makassar. Skor risikonya dihitung model machine learning, lalu SHAP menunjukkan faktor yang paling berpengaruh.", tech: "HTML · Leaflet · SHAP", cover: "Dasbor risiko banjir · ML", year: 2026, status: "live", url: "https://khaidir16.github.io/makassar-flood-risk-dashboard/", img: "assets/shots/flood.webp" },
     { id: "greencart", name: "GreenCart", desc: "Toko tanaman dan perlengkapan berkebun beserta pengujian otomatis untuk UTS Software Testing & QA.", about: "Toko online tanaman dan alat berkebun yang saya buat untuk UTS Software Testing & QA. Setiap fitur utamanya diuji otomatis dengan skenario Gherkin.", tech: "TypeScript · Gherkin", cover: "E-commerce · QA", year: 2026, status: "live", url: "https://greencart-uts.vercel.app", img: "assets/shots/greencart.webp" },
