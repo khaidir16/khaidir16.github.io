@@ -31,6 +31,7 @@
   const gh = `https://github.com/${P.github}`;
   $$("[data-mailto]").forEach((a) => (a.href = mail));
   $$("[data-github]").forEach((a) => (a.href = gh));
+  $$("[data-services]").forEach((a) => (a.href = P.services));
   $("[data-email]").textContent = P.email;
   $$("[data-copy-email]").forEach((btn) =>
     btn.addEventListener("click", async () => {
